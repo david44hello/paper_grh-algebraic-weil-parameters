@@ -1,0 +1,41 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import GrhAlgebraicWeil
+
+#print axioms GrhAlgebraicWeil.theorem_1_1_main
+#print axioms GrhAlgebraicWeil.theorem_1_1_original_zeros
+#print axioms GrhAlgebraicWeil.proposition_2_1_model
+#print axioms GrhAlgebraicWeil.proposition_2_1_from_cm_marking
+#print axioms GrhAlgebraicWeil.theorem_2_2_bands
+#print axioms GrhAlgebraicWeil.theorem_2_2_von_liechtenstein_Cstar
+#print axioms GrhAlgebraicWeil.theorem_4_1_geometric
+#print axioms GrhAlgebraicWeil.corollary_4_1_products_cm_and_diagonal
+#print axioms GrhAlgebraicWeil.corollary_4_2_fermat_septic_orbit
+#print axioms GrhAlgebraicWeil.cm_trace_form_self_adjoint_and_galois_average
+#print axioms GrhAlgebraicWeil.centralizer_dim_le_two_g
+#print axioms GrhAlgebraicWeil.cm_type_difference_span
+#print axioms GrhAlgebraicWeil.return_elem_mem_HK_and_conjugacy
+#print axioms GrhAlgebraicWeil.monomial_proj_hom_and_cycle_product
+#print axioms GrhAlgebraicWeil.haar_pushforward_lintegral
+#print axioms GrhAlgebraicWeil.support_generated_image_eq_range
+#print axioms GrhAlgebraicWeil.band_subdivision_exp_bound
+#print axioms GrhAlgebraicWeil.local_euler_and_gamma_units
+#print axioms GrhAlgebraicWeil.genuine_rep_trace_and_invariants
+#print axioms GrhAlgebraicWeil.partial_summation_poly_bound
+#print axioms GrhAlgebraicWeil.laplace_kernel_and_linear_integrals
+#print axioms GrhAlgebraicWeil.abel_laplace_real_part_bound
+#print axioms GrhAlgebraicWeil.exclude_critical_line_pole
+#print axioms GrhAlgebraicWeil.poisson_kernel_bound_three
+#print axioms GrhAlgebraicWeil.order_at_most_one_of_r_log_r
+#print axioms GrhAlgebraicWeil.jensen_poisson_quotient_order_one
+#print axioms GrhAlgebraicWeil.irreducible_constituent_entire_grh
+#print axioms GrhAlgebraicWeil.galois_orbit_averaging_semisimple
+#print axioms GrhAlgebraicWeil.potentially_abelian_closure
+#print axioms GrhAlgebraicWeil.diagonal_hypersurface_euler_char
+#print axioms GrhAlgebraicWeil.diagonal_hypersurface_primitive_trace_count
+#print axioms GrhAlgebraicWeil.cm_h1_splits_into_2g_lines
+#print axioms GrhAlgebraicWeil.fermat_septic_jump_values
+#print axioms GrhAlgebraicWeil.fermat_septic_beyond_imaginary_quadratic
+#print axioms GrhAlgebraicWeil.unshifted_critical_line_shift
+#print axioms GrhAlgebraicWeil.weil_theory_nonvacuous

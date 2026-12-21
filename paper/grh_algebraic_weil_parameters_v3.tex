@@ -1,0 +1,486 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,enumitem,graphicx,tabularx,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\raggedbottom
+\dimen\footins=9.2in
+\skip\footins=5pt plus 3pt minus 1pt
+
+\hypersetup{
+  pdftitle={Generalized Riemann Hypothesis Proven for Algebraic Weil Parameters over Every Number Field},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{openquestion}[theorem]{Open Question}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\ord}{ord}
+\setlength{\emergencystretch}{2em}
+
+\title[GRH for Algebraic Weil Parameters]{Generalized Riemann Hypothesis Proven for Algebraic Weil Parameters over Every Number Field}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11R42; Secondary 11M26, 11G15, 11F80}
+\keywords{algebraic Weil parameters, generalized Riemann hypothesis, Artin--Hecke $L$-functions, complex multiplication, potentially abelian Galois representations}
+
+\urlstyle{same}
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25473552}{December 21, 2026, 06:09 UTC}\footnotemark[1]
+\end{center}
+\vspace{0.45\baselineskip}
+
+\begin{abstract}
+Brauer induction continues unitarized Artin--Hecke $L$-functions $\Lambda_F(s, \rho \otimes \psi)$ only as quotients of abelian factors, so denominator zeros on $\Re s = 1/2$ might still produce poles. Over every number field $F$, we resolve this cancellation problem. If $r$ is an irreducible algebraic Weil parameter whose unitary normalization $R$ is nontrivial, we prove that $\Lambda_F(s, R)$ is entire of order at most one and has every zero on $\Re s = 1/2$. For any pure semisimple parameter $r$ with normalized form $R$ and invariant dimension $e = \dim R^{W_F}$, we get the same conclusion once we divide $\Lambda_F(s, R)$ by $\Lambda_F(s, 1)^e$, with arbitrary finite-image twists and all ramified and infinite local factors included. We construct a single compact model $H$ (with subgroup $H_K$ over $K$) that couples ordered complex multiplication character lines with finite Frobenius labels. From this model, we derive the band inequalities in von Liechtenstein's prime-power criterion and rule out poles on $\Re s = 1/2$ via a one-sided prime-sum bound. Our theorem transfers to all pure potentially abelian cohomology, which covers products of smooth diagonal hypersurfaces and abelian varieties with potential complex multiplication, while general nonalgebraic Hecke characters lie outside our theorem.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC; \href{https://github.com/david44hello/paper_grh-algebraic-weil-parameters/tree/main/timestamps}{timestamp proofs} on GitHub):\begin{itemize}[leftmargin=0.95em,nosep,after=\vspace{-0.25\baselineskip}]\raggedright\item \textbf{2026-12-21, 06:07 UTC} --- v1: \href{https://github.com/david44hello/paper_grh-algebraic-weil-parameters/tree/v1}{GitHub v1} $\cdot$ Zenodo \href{https://doi.org/10.5281/zenodo.25473552}{doi:10.5281/zenodo.25473552} (06:09 UTC; latest \href{https://doi.org/10.5281/zenodo.25473551}{doi:10.5281/zenodo.25473551} )\item \textbf{2026-12-21, 08:59 UTC} --- v2 (Lean~4 files added, mathematics unchanged; see Footnote~2 for scope): Zenodo \href{https://doi.org/10.5281/zenodo.25479827}{doi:10.5281/zenodo.25479827} $\cdot$ \href{https://github.com/david44hello/paper_grh-algebraic-weil-parameters/tree/v2}{GitHub v2} $\cdot$ \href{https://hexagonmath.org/2612.05362}{Hexagon 2612.05362} (09:30 UTC)\item \textbf{2026-12-21} --- v3 (this version; polished edition with figure, summary table, and discussion; theorems and Lean scope unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25491849}{doi:10.5281/zenodo.25491849} $\cdot$ \href{https://github.com/david44hello/paper_grh-algebraic-weil-parameters/tree/v3}{GitHub v3}\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_grh-algebraic-weil-parameters/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 26 of 36 checked statements are proved unconditionally (25 supporting results across Sections~2--4 on CM polarization, centralizer dimension, CM infinity-type span, cycle returns, monomial projection, Haar pushforward, support-generated image, band subdivision, local Euler and Gamma units, genuine representation traces and invariants, Abel--Laplace pole exclusion, Jensen--Poisson order, finite-quotient averaging, potentially abelian closure, diagonal hypersurface Euler characteristic and primitive trace counts, CM $H^1$ splitting, and Fermat septic jumps, non-decomposability, and critical-line shift, plus one model-consistency witness), and 10 (Theorem~1.1 and its original-product zeros, Proposition~2.1 and its dependent CM marking application, Theorem~2.2 and Condition~$C_*$, Section~3.4 irreducible constituent entireness and GRH, Theorem~4.1, Section~4.1 CM and diagonal hypersurface products, and Section~4.2 Fermat septic orbit) are proved from explicit arithmetic, analytic, and geometric hypotheses (marked real multiplication construction, ordered CM realization, short-profile and signed estimates, primitive local-factor and functional-equation data, Abel--Laplace transform prerequisites, Brauer and growth bounds, Dedekind zeta ERH, and geometric correspondence, comparison, and plane-curve basis data) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms).}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+When we twist a finite-image Artin representation $\rho$ by a Hecke character $\chi$ over a number field $F$, Brauer induction \cite{Brauer47} continues $\Lambda_F(s, \rho \otimes \chi)$ meromorphically as a quotient of products of abelian Hecke $L$-functions \cite{Hecke20}. Even if every abelian factor satisfies the Generalized Riemann Hypothesis (GRH), a denominator zero on the critical line $\Re s = 1/2$ might still produce a pole there. This cancellation obstruction links Artin's holomorphy conjecture \cite{Artin24} and GRH (extending Hilbert's Eighth Problem and the Clay Millennium Riemann Hypothesis \cite{Bombieri00,IK04}) to Weil's work on Jacobi-sum Hecke characters and Hasse--Weil $L$-functions of diagonal hypersurfaces and complex multiplication (CM) varieties \cite{Weil49,Weil52}. In our paper, we settle this pole-cancellation and zero-location problem for all pure algebraic Weil parameters $r$ over every number field $F$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_weil_grh_landscape.pdf}
+\caption{Critical-strip analytic structure (left) and parameter-family coverage across number fields (right) for completed $L$-functions of algebraic Weil parameters. (a)~Previously known results settled Dedekind zeta functions \cite{ERH}, uninduced angular twists over imaginary quadratic fields \cite{GoelE}, and open half-plane convergence on $\Re s > 1/2$ \cite{GoelK}, leaving potential Brauer denominator poles on $\Re s = 1/2$ and general algebraic Weil parameters and diagonal hypersurfaces open. (b)~In this paper, Theorem~\ref{thm:main} excludes every pole on $\Re s = 1/2$, locates all zeros on $\Re s = 1/2$, and fixes the exact endpoint pole order $e = \dim R^{W_F}$ at $s = 0, 1$ over every number field, while Theorem~\ref{thm:geometric} and \S\S4.1--4.2 extend these conclusions to all pure potentially abelian cohomology, CM products, smooth diagonal hypersurfaces, and the Fermat septic $x^7+y^7=1$; general nonalgebraic Hecke characters remain open.}
+\label{fig:landscape}
+\end{figure}
+
+We prove three main results, which we summarize in Figure~\ref{fig:landscape} and Table~\ref{tab:summary}:
+\begin{enumerate}[label=(\roman*)]
+\item Over every number field $F$, for any pure algebraic Weil parameter $r$ with unitary normalization $R$ and invariant dimension $e = \dim R^{W_F}$, once we divide $\Lambda_F(s, R)$ by $\Lambda_F(s, 1)^e$, we prove that the quotient is entire of order at most one and satisfies GRH (Theorem~\ref{thm:main}). Thus we prove the completed zero-and-pole statement of \cite[Theorem~5]{vL} and answer the algebraic case of Bhakta's Artin--Hecke holomorphy question \cite[Question~5.5.1]{Bhakta} with all primitive local factors included.
+\item In Theorem~\ref{thm:bands}, we prove the CM correlation inequalities \eqref{eq:area} for arbitrary finite families of disjoint bands $(T_i, T_i + d)$ with $T_i \ge 0$. This gives us Condition~$C_*$ of \cite[Hypothesis~3]{vL} in a stronger form that drops the arithmetic-progression restriction.
+\item In Theorem~\ref{thm:geometric}, we transfer Theorem~\ref{thm:main} to all pure potentially abelian geometric $\ell$-adic representations $T$ with arbitrary finite-image twists, which covers products of CM abelian varieties and smooth diagonal hypersurfaces (\cite[Theorem~6]{vL}). We also exhibit a Fermat septic character line in $H^1(x^7 + y^7 = 1)$ over $\Q$ that does not come from imaginary quadratic lines even after a finite base change.
+\end{enumerate}
+
+Let $F$ be a number field and let $W_F$ be its global Weil group. By a \emph{parameter} of $W_F$ we mean a continuous, semisimple, finite-dimensional complex representation $r$ of $W_F$. We say that $r$ is \emph{algebraic} if at each infinite place its restriction to $\C^\times$ (using $\C^\times \subset W_\R$ at a real place) is a sum of characters $z^a \bar{z}^b$ with $a,b \in \Z$. We call $r$ \emph{pure of idelic weight $w$} when $a + b = w$ for every character that occurs. As we recall in \S\ref{sec:analytic}, every irreducible algebraic parameter is pure. We let $\nu_F$ be the idelic norm character with $\nu_v(\varpi_v) = q_v^{-1}$ on geometric Frobenius $\Phi_v$ and $\nu_v(z) = |z|^2 = z\bar{z}$ at complex places, so $\nu_F$ itself has idelic weight $2$. For $r$ pure of weight $w$, we set
+\begin{equation}\label{eq:norm-def}
+R := r \nu_F^{-w/2}, \qquad e := \dim R^{W_F},
+\end{equation}
+which has weight $0$. We write $\Lambda_F(s, R)$ for the primitive completed $L$-function, so discriminant and conductor powers stay in the functional equation. Thus $\Lambda_F(s, 1)$ is the completed Dedekind zeta function with its two simple poles at $s = 0$ and $s = 1$.
+
+\begin{theorem}\label{thm:main}
+Let $r$ be a pure algebraic parameter of $W_F$. With $R$ and $e$ as in \eqref{eq:norm-def}, the quotient
+\[
+\frac{\Lambda_F(s,R)}{\Lambda_F(s,1)^e}
+\]
+is entire of order at most one and is nonvanishing for $\Re s \ne 1/2$. Before division, the only poles of $\Lambda_F(s,R)$ are at $s = 0$ and $s = 1$, each of order $e$, where order zero denotes a regular nonzero value.
+\end{theorem}
+
+For example, an integral power of $\nu_F$ becomes trivial once we normalize it, so it contributes one factor of $\Lambda_F(s,1)$. A nontrivial normalized irreducible contributes none. When we combine Theorem~\ref{thm:main} with the zero theorem for the Dedekind zeta function \cite[Theorem~1.1]{ERH}, we also obtain the critical-line zero assertion for the original product $\Lambda_F(s,R)$.
+
+\begin{table}[t]
+\centering
+\caption{Summary of the main theorems, model constructions, and geometric applications proved in this paper.}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Object / family & Base field & Main conclusion \\
+\midrule
+Theorem~\ref{thm:main} & Pure algebraic Weil parameter $r$, $R = r\nu_F^{-w/2}$ & Any number field $F$ & $\Lambda_F(s,R)/\Lambda_F(s,1)^e$ entire of order $\le 1$, zeros on $\Re s = 1/2$; exact poles of order $e$ at $0,1$ \\
+Proposition~\ref{prop:model} & Finite list of CM abelian varieties and algebraic Hecke characters & Any number field $K$ & Single compact model $H_K$ realizing all ordered lines $\lambda_i(h_v) = \psi_i(v)$ and finite Frobenius labels at once \\
+Theorem~\ref{thm:bands} & Monomial matrix laws $g_p$ on $G = \pi(H)$ & Any number field $K$ & Disjoint-band inequality \eqref{eq:area} with uniform cost bounds, implying Condition~$C_*$ of \cite[Hypothesis~3]{vL} \\
+Theorem~\ref{thm:geometric} & Pure potentially abelian geometric $T$ of weight $n$, with finite twist & Any number field $K$ & $\Lambda_K(s+n/2,r_T)/\Lambda_K(s,1)^e$ entire of order $\le 1$, zeros on $\Re s = 1/2$ ($e = 0$ for odd $n$) \\
+Sections~4.1--4.2 & Products of CM varieties, smooth diagonal hypersurfaces, Fermat septic & Any number field $K$ (septic over $\Q$) & Full cohomology and orbit sums satisfy GRH; Fermat septic $H^1$ line lies outside imaginary quadratic lines \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Relation to earlier estimates and proof blueprint}
+Over imaginary quadratic fields, we treated angular Hecke twists in \cite[Theorem~4.2]{GoelE}. Chen \cite{ChenRM} built an arithmetic model for weight-two newforms that tracks two symmetric powers and their Rankin--Selberg convolution. We constructed joint random-matrix models in \cite[\S2]{GoelRM} for finite lists of abelian varieties marked by self-adjoint real multiplication over a common number field $K$. For each retained rational prime $p$, that model gives us a compact group $H$ surjecting onto a finite Galois group $\Sigma$ and a random element $h_p \in H$. Its cycle returns match both the Frobenius eigenvalues on ordered character lines and the finite Frobenius label at the same place. Although the later geometric theorems in \cite{GoelRM} restrict $K$ or the endomorphism algebra, the construction in \cite[\S2]{GoelRM} allows any signature of $K$ and keeps ordered CM lines. In \cite[Theorem~3.1]{GoelK}, joint measurements already covered individual algebraic Hecke lines and proved that the invariant-free Euler logarithm converges on $\Re s > 1/2$. That open-half-plane convergence alone gives no sign control on $\Re s = 1/2$.
+
+Our direct proof of Theorem~\ref{thm:main} has three steps. First, in Proposition~\ref{prop:model}, we realize any finite list of unitarized algebraic Hecke characters $\psi$ and finite Galois labels on one subgroup $H_K \subset H$. Second, in Section~\ref{sec:analytic}, we form the genuine unitary representation $U = \rho^\vee \otimes \lambda$ on $H_K$, so at every retained place $v$ the same local draw $h_v$ gives us the coupled trace
+\begin{equation}\label{eq:intro-trace}
+\Tr U(h_v^j) = \psi_v(\varpi_v)^j \Tr \rho(\Phi_v^j).
+\end{equation}
+We lose this coupling if we average each line separately or replace it by the trace on its real plane. Third, we apply the one-sided Fej\'er prime-sum bound of \cite[Corollary~2.3 and (2.5)]{GoelRM} to $U$ and pass through an Abel--Laplace transform. We get a uniform upper bound on $\Re(-B'/B(1/2 + i\alpha + z))$ as $z \downarrow 0^+$, which rules out $+k/z$ poles while allowing $-m/z$ zeros.
+
+In Section~\ref{sec:geometry}, we transfer Theorem~\ref{thm:main} to pure potentially abelian cohomology $T$ over $K$. In parallel, Section~2.1 (Theorem~\ref{thm:bands}) pushes the correlation bound \cite[(2.3)]{GoelRM} onto a monomial matrix group $G$, where we prove Condition~$C_*$ of \cite[Hypothesis~3]{vL}. Readers interested solely in our direct proof of Theorem~\ref{thm:main} may skip Section~2.1 on a first reading.
+
+\section{A common model for the character lines}\label{sec:lines}
+
+We use CM abelian varieties as a geometric vehicle to realize arbitrary algebraic Hecke characters inside the compact real-multiplication model of \cite[Proposition~2.1]{GoelRM}. By Schappacher's realization \cite{Schappacher}, every algebraic Hecke character decomposes up to finite order and norm powers into integer powers of Frobenius eigenvalues on CM Tate lines. We construct the joint compact model $H_K$ in Proposition~\ref{prop:model}, and we prove the parallel disjoint-band inequality \eqref{eq:area} in Section~2.1.
+
+Fix a number field $K$. Take a finite list of abelian varieties $X_i/K$ of dimensions $g_i$ that carry specified actions over $K$ of CM fields $B_i$ of degrees $2g_i$. For each $i$, we choose an embedding $\iota_i : B_i \hookrightarrow \C$. At a good place $v$ of $K$ (outside the bad places and those above the auxiliary prime $\ell$ of the Tate module), we write $\psi_i(v)$ for the eigenvalue of arithmetic Frobenius on the covariant Tate line indexed by $\iota_i$, divided by $\sqrt{q_v}$, via a fixed identification $\overline{\Q}_\ell \simeq \C$. The same marking may appear more than once.
+
+\begin{proposition}\label{prop:model}
+Prescribe any finite auxiliary extension of $\Q$. There exist a finite Galois extension $L/\Q$ that contains both $K$ and this auxiliary extension, and a single instance of \cite[Proposition~2.1]{GoelRM} with compact group $H$ surjecting onto $\Sigma = \Gal(L/\Q)$, such that $H_K \subset H$ (the inverse image of $\Sigma_K = \Gal(L/K)$) carries continuous unitary characters $\lambda_i : H_K \to S^1$ with the following property outside a finite set of rational primes.
+
+At one draw of the random element $h_p \in H$, let $a \in \Sigma$ be its finite label and take the accompanying place $w$ of $L$ with arithmetic Frobenius $a$. For any cycle of $a$ on $I = \Sigma/\Sigma_K$ of length $f$ that contains $x\Sigma_K$, we set
+\[
+v = (x^{-1}w)\big|_K, \qquad h_v = \widetilde{x}^{-1} h_p^f \widetilde{x}
+\qquad (\widetilde{x} \in H \text{ lifting } x).
+\]
+Then $q_v = p^f$, the finite label of $h_v$ is arithmetic Frobenius over $v$, and we have $\lambda_i(h_v) = \psi_i(v)$ simultaneously for all $i$, almost surely. This holds for every cycle of $a$ and all positive powers $h_v^j$.
+
+Given any finite list of unitarized algebraic Hecke characters $\psi$ of $K$ chosen beforehand, we also obtain continuous unitary characters $\lambda$ on the same $H_K$ such that $\lambda(h_v) = \psi_v(\varpi_v)$ almost surely, where $\varpi_v$ is a uniformizer at $v$.
+\end{proposition}
+
+\begin{proof}
+We write $X, B, g$ for one entry in the list, and we let $E = B^+$ be the maximal totally real subfield of $B$. Even when $X$ is isogenous to a power, we verify that the real multiplication marking is self-adjoint. Since $H_1(X(\C), \Q)$ is free of rank one over $B$, we form the trace pairing
+\[
+\langle x, y \rangle_\beta := \Tr_{B/\Q}(\beta x \bar{y}),
+\qquad \bar{\beta} = -\beta \in B^\times,
+\]
+where we choose the signs of $\beta$ at the complex embeddings so that they match the CM type of $X$. By real approximation in $\{z \in B \otimes_\Q \R : \bar{z} = -z\}$, we find such a $\beta$. Once we clear denominators, we get a Riemann form on $X(\C)$ whose Rosati involution on $B$ is complex conjugation. Hence $E$ acts self-adjointly.
+
+Since homomorphisms between abelian varieties over $\overline{\Q}$ do not change over $\C$, this polarization is defined over a finite extension of $K$. We average its conjugates over a finite Galois extension of definition. Because the adjoint identities are linear in the polarization and $B$ acts over $K$, the averaged polarization is defined over $K$ and keeps $E$ self-adjoint. Once we pull back the Poincar\'e bundle along the polarization graph, we get a symmetric rigidified ample line bundle over $K$ that represents a positive multiple.
+
+Next, we check that the centralizer of $E$ in $\operatorname{End}^0(X_{\overline{K}})$ is exactly $B$. Once we extend scalars to $\R$, the faithful action on $H_1(X(\C), \R)$ preserves the $g$ real planes $V_\tau$ that are indexed by the embeddings $\tau : E \hookrightarrow \R$. On each plane $V_\tau$, any operator that centralizes $E$ commutes with the complex structure $J$, so we have
+\[
+\operatorname{Cent}_{\operatorname{End}_\R(H_1(X(\C),\R))}(E \otimes_\Q \R, J)
+  \;\cong\; \prod_{\tau : E \hookrightarrow \R} \operatorname{End}_\C(V_\tau)
+  \;\cong\; \C^g.
+\]
+Hence the centralizer has real dimension at most $2g = [B : \Q]$. Since $B$ already lies inside this centralizer, we get equality without assuming that $X$ is simple.
+
+We apply \cite[Proposition~2.1(i)--(iii)]{GoelRM} over $K$, using each marking $E$ at the chosen real place and the ordering given by $\iota_i$; that construction allows any signature of $K$. Since the full centralizer $B$ acts over $K$, the subgroup $H_K$ preserves every ordered line, so we take $\lambda_i$ to be the unitary character on that line. By \cite[Proposition~2.1(ii)]{GoelRM}, we recover both the return eigenvalue $\lambda_i(h_v)$ and the finite arithmetic Frobenius label at the same place $v$, even when the trace on the real plane is real. If the list is empty, we adjoin one unused elliptic curve over $K$ with real multiplication marking $E = \Q$ ($g = 1$).
+
+For the final assertion, we use the CM realization from the proofs of \cite[Theorem~3.1]{GoelK} and \cite[Theorem~5]{vL}. By \cite[Ch.~0, \S\S3--4 and Ch.~I, \S\S4.1.0--4.1.3]{Schappacher}, up to a finite-order character and a norm power, every algebraic Hecke character of $K$ is a product of integral powers of CM line characters. Explicitly, if $\Phi = (a_\sigma, b_\sigma)$ is a nonconstant infinity type, then $\Phi$ descends from the maximal CM subfield of $K$, with constant sum $w = a_\sigma + b_\sigma$ on conjugate pairs. If we let $\Phi_0$ be one CM type and let $\Phi_k$ be the type that flips only the $k$-th conjugate pair, then we have
+\[
+\Phi = w \Phi_0 + \sum_k b_k (\Phi_k - \Phi_0).
+\]
+Each lifted CM type admits an algebraic character over $K$, and by Casselman's construction we realize these characters on CM abelian varieties over $K$, where we enlarge the CM coefficient field if needed.
+
+If we invert a line, we swap its two reciprocal normalized eigenvalues, and we choose the exponents to match $\psi_v(\varpi_v)$. Since ray class groups are finite, the ratio of two algebraic characters that share the same connected infinity type has finite order, while any norm power drops out upon unitarization. We adjoin all auxiliary CM varieties to our list and include every needed finite character in the prescribed Galois label, where we take inverses on arithmetic labels as we switch to geometric reciprocity. Once we multiply these characters on $H_K$, we get the required unitary lines $\lambda$.
+\end{proof}
+
+\subsection{The simultaneous inequalities}
+
+We prove Condition~$C_*$ of \cite[Hypothesis~3]{vL} as a parallel consequence of Proposition~\ref{prop:model}. In the prime-power criterion of \cite{vL}, we bound correlations of indicator-like profiles $P(t, x)$ that are supported on disjoint logarithmic-norm bands $(T_i, T_i + d)$ against prime-power shifts $t \mapsto t + j \log p$ on a monomial matrix group $G$, where $\operatorname{clip}(l - r)$ smooths half-space cuts and $c_T(f)$ tracks the local band cost. We prove \eqref{eq:area} for any finite family of disjoint bands. Thus both uniformity in the number of bands and the coordinate dependence of $c_T(f)$ are explicit.
+
+\begin{theorem}\label{thm:bands}
+For the CM list and finite data of Proposition~\ref{prop:model}, there exist laws of monomial matrices with a common label $a \in \Sigma$ that act in copy $i$ by
+\[
+e_t \longmapsto u_{i,t} e_{at}, \qquad |u_{i,t}| = 1 \qquad (t \in I).
+\]
+Write $g_p$ for the random tuple that also records the regular representation of $a$. On every cycle of $a$ as in Proposition~\ref{prop:model}, we have $\prod_{k=0}^{f-1} u_{i, a^k t} = \psi_i(v)$ almost surely. Let $G$ be the closed subgroup generated by the supports of these laws, with Haar probability measure $dx$.
+
+Fix $0 < d < \log 2$. Consider shapes $f \in \{0, 1\}$ and $f = \operatorname{clip}(l - r)$, where $l$ is a real affine function of the real and imaginary entries of these matrices and $\operatorname{clip}(s) = \min(1, \max(0, s))$. Then there are nonnegative costs $c_T(f)$ for $T \ge 0$, uniformly bounded on $0, 1$ and measurable in $r$, that satisfy
+\[
+\sup_{T \ge 0} \int_{-B}^{B} c_T(\operatorname{clip}(l - r))\,dr < \infty
+\qquad (l \text{ fixed},\ B > 0).
+\]
+For any finite family of disjoint bands $(T_i, T_i + d)$ with $T_i \ge 0$, we set
+\[
+P(t, x) = \sum_i e^{-T_i/2} 1_{(T_i, T_i + d)}(t) f_i(x),
+\qquad A = \int P\,dt\,dx,
+\qquad B_P = \int e^t P\,dt\,dx.
+\]
+Then over all retained primes $p$ and all integers $j \ge 1$, we have
+\begin{equation}\label{eq:area}
+\sum_{p, j} (\log p) \int e^t P(t, x)\,
+  \mathbf{E} P(t + j\log p, x g_p^j)\,dt\,dx
+  \le A B_P + \sum_i c_{T_i}(f_i).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In the block representation from Proposition~\ref{prop:model}, we pick a unit vector on the original ordered line of each copy $i$. For each coset $t = x\Sigma_K \in I$, we transport that vector by a fixed lift $\widetilde{x} \in H$ of $x$ to the plane that is indexed by $t$. Since the original line is $H_K$-stable, the transported line depends only on $t$, and $H$ permutes these lines. Once we restrict to their direct sum in each copy $i$ and retain the regular representation of the label, we get a continuous homomorphism $\pi$ from $H$ into the monomial matrix group.
+
+Each matrix entry of $\pi(h)$ is a fixed matrix coefficient in the ambient block coordinates of $H$, and its real and imaginary parts are real linear in those coordinates. Along any cycle of length $f$, the product of the scalar entries telescopes to the return eigenvalue on the transported line. We set $g_p = \pi(h_p)$ and get the cycle identity. Because $H$ is compact and is generated topologically by the supports of the laws $h_p$, we have $G = \pi(H)$. Hence Haar probability on $H$ pushes forward under $\pi$ to Haar probability $dx$ on $G$.
+
+Next we bound the costs $c_T(f)$. We use the restriction family on $H$ from \cite[proof of Theorem~2.2, up to (2.3)]{GoelRM}, where the affine bound holds on the generated group after coset reduction. For a sufficiently short band $J = (S, S + \delta)$, height $b > 0$, and profile $0 \le Q \le b$ that is supported on $J$, we let $C_{\delta b}(Q)$ be the full-width cost of the strict subgraph in that proof. We let $M(Q) = \int e^t Q(t, h)\,dt\,dh$ with Haar probability $dh$ on $H$, and we have
+\begin{equation}\label{eq:short-cost}
+0 \le C_{\delta b}(Q) = \delta b\,M(Q) + \xi(Q),
+\qquad
+\int_{-B}^{B} C_{\delta b}\bigl(b 1_J \operatorname{clip}(l \circ \pi - r)\bigr)\,dr
+  \ll_{l, B, \delta} e^S b^2.
+\end{equation}
+We get the second bound in \eqref{eq:short-cost} when we multiply \cite[(4.3)]{ChenRM} by $\delta b$. Here the strict subgraph is the cut $l \circ \pi - u/b > r$ for height $0 \le u < b$, which is the age parameter of \cite[\S4.2]{ChenRM}. By \cite[\S4.2]{ChenRM}, the cost is lower semicontinuous in rank distance, and by \cite[(4.5)]{ChenRM} these subgraphs vary continuously in rank distance. Hence we have measurability in $r$. For $f \in \{0, 1\}$, we pick an affine constant whose cut has the required height across a unit interval of thresholds, and we get the same uniform bound without an integral.
+
+We partition each band $(T, T + d)$ into a fixed number $N$ of equal short pieces $J = (S, S + \delta)$ with $\delta = d/N$. With $b = e^{-T/2}$ on $(T, T + d)$, we define
+\[
+c_T(f) := \sum_{J \subset (T, T + d)} C_{\delta b}\bigl(b 1_J (f \circ \pi)\bigr).
+\]
+Since $S \le T + d$, we have $e^S b^2 \le e^d$ independently of $T$. Hence $c_T$ satisfies all stated bounds, and infinite costs on a null set of thresholds are allowed. If some $c_{T_i}(f_i) = \infty$, then \eqref{eq:area} holds immediately. When all costs are finite, we apply \cite[(2.3)]{GoelRM} once to the full union of short pieces $J$. We bound the correlation sum by $A B_P$ plus the sum of $\xi$ over all pieces, and each $\xi$ is at most $C_{\delta b}$ by \eqref{eq:short-cost}. Since Haar probability pushes forward under $\pi$, both integrals and every correlation term descend unchanged from $H$ to $G$, which includes all prime powers $g_p^j = \pi(h_p^j)$. Thus we obtain \eqref{eq:area}.
+\end{proof}
+
+Since every term in \eqref{eq:area} is nonnegative, keeping only $j = 1$ weakens the left-hand side. From two disjoint bands we therefore get \cite[Hypothesis~1]{vL}, and from the arithmetic progression
+\[
+T_i = i \log q \qquad (0 \le i < m,\ q \ge 2)
+\]
+we get \cite[Hypothesis~2]{vL} with zero remainder for every $m$. Together with the cycle product identity, we have Condition~$C_*$ of \cite[Hypothesis~3]{vL}, including the Fermat case. Thus \cite[Theorems~5 and~6]{vL} apply. In Section~\ref{sec:analytic}, we give a direct proof of Theorem~\ref{thm:main} that tracks all primitive local factors and growth explicitly.
+
+\section{From the signed estimate to the completed functions}
+\label{sec:analytic}
+
+We turn to our proof of Theorem~\ref{thm:main}. Brauer induction \cite{Brauer47} continues $\Lambda_F(s, R)$ meromorphically and gives a functional equation, but its negative exponents may produce poles at critical-line zeros of denominator factors. We rule out those poles once we build a genuine unitary representation $U$ on the compact group $H_K$ of Proposition~\ref{prop:model} whose traces match our twisted parameter $T$ pointwise. Then we insert the signed prime-sum bound of \cite[Corollary~2.3]{GoelRM} into an Abel--Laplace transform.
+
+\subsection{Induction and normalization}
+
+We write $\nu_F$ for the idelic norm on $F$: we have $\nu_v(\varpi_v) = q_v^{-1}$ at a finite place $v$ of norm $q_v$ and $\nu_v(z) = |z|^2$ at a complex place. We use the same notation on $W_F$. Following \cite[\S\S3.1, 3.3, 3.5]{Tate}, we let $\Phi_v$ be geometric Frobenius and include all finite and infinite local $L$-factors in $\Lambda_F$. We keep discriminant and conductor powers inside the $\varepsilon$-factor; moving them into $\Lambda_F$ would only multiply $\Lambda_F$ by a nowhere vanishing exponential of a linear polynomial.
+
+Let $r$ be an irreducible algebraic parameter of $W_F$. The open subgroups of finite index in $W_F$ are precisely the Weil groups $W_K$ of finite extensions $K/F$. If $r$ is induced from a proper open subgroup, then the inducing representation has strictly smaller dimension and stays irreducible and algebraic. At each infinite place, its restriction to $\C^\times$ appears inside the restriction of $r$ by the local induction formula, where we use $\C^\times \subset W_\R$ at a real place. At the primitive stage, we apply \cite[(1.4.5), (2.2.3), (2.3.5)]{Tate} or \cite[Proposition~7 and proof of Corollary~10]{Johansson} and write
+\[
+r = \Ind_{W_K}^{W_F}(\rho \otimes \chi),
+\]
+where $K/F$ is finite, $\rho$ is a finite-image Galois representation of $W_K$, and $\chi$ is an algebraic Hecke character of $K$. Since $\rho$ is trivial on $\C^\times$ at infinity, $\chi$ has integral exponents $z^a \bar{z}^b$ at every infinite place.
+
+By \cite[Theorem~9]{Johansson}, the weight $w = a + b$ does not depend on the infinite place. We define the unitarized character
+\[
+\psi := \chi \nu_K^{-w/2}.
+\]
+At a complex place, $\psi$ has type $(z/|z|)^{a-b}$. At a real place, conjugation forces $a = b$. Thus $\psi$ is a sign character that may be trivial. Globally $\psi$ is unitary since its modulus is trivial on both the compact norm-one idele class group and the positive real dilations. In particular, we have $|\chi_v(\varpi_v)| = q_v^{-w/2}$ at unramified $v$. Because idelic norms restrict compatibly \cite[(1.4.6)]{Tate}, we have
+\[
+R = r \nu_F^{-w/2} = \Ind_{W_K}^{W_F} T, \qquad T := \rho \otimes \psi.
+\]
+No $\nu_F^{it}$ with $t \in \R \setminus \{0\}$ occurs in $R$, since every connected infinite type is trivial on positive radial dilations. Once we normalize an integral norm power, it becomes trivial, and Frobenius reciprocity gives $\dim R^{W_F} = \dim T^{W_K}$. For a pure semisimple sum, we normalize every summand by the same $\nu_F^{-w/2}$ and split off the $e = \dim R^{W_F}$ trivial constituents. It therefore suffices to treat an irreducible normalized constituent $T$ that satisfies $T^{W_K} = 0$.
+
+\subsection{Continuation at all places}
+
+At each finite place $v$ of $K$, the primitive local $L$-factor is
+\[
+L_v(s, T) = \det\bigl(1 - q_v^{-s} T(\Phi_v) \mid T^{I_v}\bigr)^{-1},
+\]
+where $I_v$ is inertia and we take invariants on the full tensor product $T = \rho \otimes \psi$. Ramification in $\rho$ and $\psi$ may therefore cancel. Since $T$ is unitary, every eigenvalue on $T^{I_v}$ has modulus $1$. At an infinite place, a real sign of parity $\delta \in \{0, 1\}$ contributes $\Gamma_\R(s + \delta)$, and an angular character of exponent $m \in \Z$ contributes $\Gamma_\C(s + |m|/2)$, as does its induction from $\C$ to $\R$; for $m = 0$, we have $\Gamma_\R(s)\Gamma_\R(s + 1) = \Gamma_\C(s)$. Hence every local factor of $T$ is a holomorphic unit on $\Re s > 0$.
+
+By Brauer induction \cite{Brauer47}, we write $\rho = \sum_i n_i \Ind_{W_{K_i}}^{W_K} \eta_i$ with integers $n_i$ and finite characters $\eta_i$ of finite extensions $K_i/K$. Since local $L$-factors are inductive at all places, ramified places included \cite[(2.3.5), \S3.3]{Tate}, the projection formula gives on $\Re s > 1$ the product
+\begin{equation}\label{eq:brauer-prod}
+\Lambda_F(s, R) = \Lambda_K(s, T)
+  = \prod_i \Lambda_{K_i}\bigl(s, \eta_i (\psi \circ N_{K_i/K})\bigr)^{n_i}.
+\end{equation}
+From \eqref{eq:brauer-prod} and \cite[(3.4.5), (3.5.3)--(3.5.4)]{Tate}, we get a meromorphic continuation of $\Lambda_K(s, T)$ to $\C$ and a functional equation that links $\Lambda_K(s, T)$ to $\Lambda_K(1 - s, T^\vee)$ up to a nowhere vanishing exponential factor.
+
+\subsection{A genuine representation with the required traces}
+
+We invoke Proposition~\ref{prop:model} over $K$, and we include in the auxiliary extension a finite Galois field through which $\rho$ factors. We write $H_K$ for the subgroup over $K$, $h_v$ for the cycle return at a retained place $v$, and $\lambda$ for the unitary line on $H_K$ that satisfies $\lambda(h_v) = \psi_v(\varpi_v)$ almost surely. Since the finite label of $h_v$ is \emph{arithmetic} Frobenius whereas $T$ uses geometric Frobenius $\Phi_v = (\Frob_v^{\mathrm{arith}})^{-1}$, we form on $H_K$ the genuine unitary representation
+\[
+U := \rho^\vee \otimes \lambda,
+\]
+where we pull $\rho^\vee$ back from the finite label map. Since the trace of the contragredient at an element equals the trace of the original representation at its inverse, at every retained place $v$ and every integer $j \ge 1$ we have the pointwise identity
+\begin{equation}\label{eq:trace-match}
+\Tr U(h_v^j)
+  = \psi_v(\varpi_v)^j \Tr \rho(\Phi_v^j)
+  = \Tr T(\Phi_v^j) =: b(v, j).
+\end{equation}
+
+Let $S$ be the finite set of places of $K$ that consists of all infinite places together with all finite places above the rational primes omitted by Proposition~\ref{prop:model} and all rational primes below the ramified places of $\rho$ and $\psi$. We next check that $U^{H_K} = 0$. When $\psi$ has finite order, we absorb $\psi$ into the finite Galois label and set $U := (\rho \otimes \psi)^\vee$ pulled back from that label. The trace identity \eqref{eq:trace-match} still holds, and since the label map surjects onto the Galois group, we deduce $U^{H_K} = 0$ from $T^{W_K} = 0$.
+
+When $\psi$ has infinite order, we let $N \ge 1$ be the exponent of the finite image of $\rho$. If $U$ had a nonzero $H_K$-invariant vector, then $U(h_v^N)$ would force $\psi_v(\varpi_v)^N = 1$ at every retained place $v \notin S$. Since $\psi$ is unramified at all $v \notin S$, we see that $\psi^N$ is locally trivial at every $v \notin S$. On the finite product $\prod_{v \in S} K_v^\times$, the character $\psi^N$ vanishes on the diagonal image of $K^\times$, which is dense by weak approximation. By continuity, we get $\psi^N = 1$ globally, which contradicts our assumption that $\psi$ has infinite order. Hence $U^{H_K} = 0$ in both cases.
+
+With $S$ as above, we put $B(s) := L_K^S(s, T)$ and write $y = j \log q_v$ in sums over $v \notin S$ and $j \ge 1$. We apply \cite[Corollary~2.3 and (2.5)]{GoelRM} to $U$. Since \eqref{eq:trace-match} holds pointwise, the expectation in \cite[Corollary~2.3]{GoelRM} drops out, and we conclude that the Euler logarithm of $B(s)$ converges locally uniformly on $\Re s > 1/2$ with prime terms in norm order. Thus $B(s)$ is holomorphic and nonvanishing on $\Re s > 1/2$, and we have
+\begin{align}
+\sum_{q_v^j \le x} (\log q_v)\,b(v, j) &\ll_T \sqrt{x}\,\log^2(2x), \label{eq:prime-sum}\\
+P_\alpha(X) &:= \sum_{y < X} (X - y)(\log q_v)\,b(v, j)\,e^{-(1/2 + i\alpha)y}, \notag\\
+\Re P_\alpha(X) &\le C_T X \log(2 + |\alpha|)
+  \qquad (X \ge 0,\ \alpha \in \R). \label{eq:signed-fejer}
+\end{align}
+Here we enlarge $C_T$ to cover the finitely many terms with $y < 1$. This extends \eqref{eq:signed-fejer} from $X \ge 1$ to $X \ge 0$.
+
+\subsection{Poles on the line and growth}
+
+Every omitted local factor in $\Lambda_K(s, T) / B(s)$ is a holomorphic unit on $\Re s > 0$. Thus $\Lambda_K(s, T)$ is a holomorphic unit on $\Re s > 1/2$. If we apply the same argument to the dual $T^\vee$ and use the functional equation, we get holomorphy and nonvanishing on $\Re s < 1/2$ as well.
+
+We rule out poles on $\Re s = 1/2$ through the Abel--Laplace argument of \cite[Proposition~2.4]{GoelE}. Fix $\alpha \in \R$. If we sum \eqref{eq:prime-sum} by parts against $x^{-1/2 - i\alpha}$, we bound the modulated sum through $y \le X$ by $O_{T,\alpha}((1 + X)^3)$, and one integration then gives $P_\alpha(X) = O_{T,\alpha}((1 + X)^4)$. On $\Re z > 1/2$, absolute convergence and the identity $\int_y^\infty (X - y) e^{-zX}\,dX = e^{-zy}/z^2$ give
+\begin{equation}\label{eq:abel-laplace}
+-\frac{B'}{B}\!\left(\frac{1}{2} + i\alpha + z\right)
+  = z^2 \int_0^\infty e^{-zX} P_\alpha(X)\,dX.
+\end{equation}
+Both sides of \eqref{eq:abel-laplace} are holomorphic on $\Re z > 0$. Hence \eqref{eq:abel-laplace} holds for all $\Re z > 0$. For real $z > 0$, we combine \eqref{eq:signed-fejer} with $z^2 \int_0^\infty X e^{-zX}\,dX = 1$ and deduce
+\begin{equation}\label{eq:real-upper}
+\Re\!\left(-\frac{B'}{B}\!\left(\frac{1}{2} + i\alpha + z\right)\right)
+  \le C_T \log(2 + |\alpha|) \qquad (z > 0).
+\end{equation}
+Because $\Lambda_K / B$ is a unit near $1/2 + i\alpha$, a zero of order $m > 0$ at $1/2 + i\alpha$ contributes $-m/z + O(1) \to -\infty$ as $z \downarrow 0$, which is compatible with \eqref{eq:real-upper}. By contrast, a pole of order $k > 0$ would contribute $+k/z + O(1) \to +\infty$. Since that contradicts \eqref{eq:real-upper}, we see that $\Lambda_K(s, T)$ has no poles on $\Re s = 1/2$ and is entire.
+
+We next prove that $\Lambda_K(s, T)$ has order at most one. In \eqref{eq:brauer-prod}, each Hecke character $\eta_i (\psi \circ N_{K_i/K})$ has no radial shift. Once we clear its possible simple poles at $0$ and $1$, the split theta integral in \cite[proof of Lemma~3.2]{GoelE} over a field of degree $d$ bounds both tails by a constant multiple of
+\[
+\int_1^\infty t^{r+1} \exp(-c t^{2/d})\,\frac{dt}{t}
+\]
+for some $c > 0$. By the gamma integral, every factor in \eqref{eq:brauer-prod} has log maximum modulus $O(r \log(2 + r))$ on $|s| \le r$ for $r \ge 2$. We write our entire function as $\Lambda_K(s, T) = A(s)/D(s)$, where $A$ and $D$ are entire functions that satisfy that bound and $D(2) \ne 0$, since each Hecke factor is nonvanishing on $\Re s > 1$. From Jensen's formula on the circle $|s - 2| = 2r$, we get
+\[
+\frac{1}{2\pi} \int_0^{2\pi} \log^+ \frac{1}{|D(2 + 2r e^{i\theta})|}\,d\theta
+  \le \frac{1}{2\pi} \int_0^{2\pi} \log^+ |D(2 + 2r e^{i\theta})|\,d\theta - \log|D(2)|.
+\]
+Hence the circle mean of $\log^+|A/D|$ is $O(r \log(2 + r))$. By subharmonicity and the Poisson kernel bound $(2r + |w|)/(2r - |w|) \le 3$ on $|w| \le r$, we deduce $\log^+|\Lambda_K(s, T)| = O(r \log(2 + r))$ on $|s - 2| \le r$. Thus $\Lambda_K(s, T)$ has order at most one.
+
+Finally, let $R$ be a pure normalized semisimple parameter with $e = \dim R^{W_F}$. Once we take the product over its nontrivial irreducible constituents, we see that $\Lambda_F(s, R) / \Lambda_F(s, 1)^e$ is entire of order at most one and is nonvanishing for $\Re s \ne 1/2$. Since $\Lambda_F(s, 1)$ has simple poles at $0$ and $1$ and is holomorphic elsewhere, the poles of $\Lambda_F(s, R)$ lie only at $0$ and $1$, each of exact order $e$. This proves Theorem~\ref{thm:main}.
+
+\section{Potentially abelian cohomology}\label{sec:geometry}
+
+We pass from Weil parameters to $\ell$-adic Galois representations that arise from geometry. Fix a number field $K$ and an identification $\iota : \overline{\Q}_\ell \simeq \C$. Let $T$ be a semisimple geometric $\overline{\Q}_\ell$-representation of $G_K = \Gal(\overline{K}/K)$ that is unramified almost everywhere and de Rham above $\ell$. We assume that $T$ splits as a sum of characters over some finite extension of $K$, and that at every good place $v$ the eigenvalues of geometric Frobenius have absolute value $q_v^{n/2}$ under every complex embedding, for a fixed integer $n$. We write $r_T$ for the associated algebraic Weil parameter of $W_K$. We form $\Lambda_K(s, r_T)$ from \emph{all} places of $K$, including those above $\ell$ and infinity.
+
+\begin{theorem}\label{thm:geometric}
+Set $e = \dim T(n/2)^{G_K}$ when $n$ is even, and $e = 0$ when $n$ is odd. Then the quotient
+\[
+\frac{\Lambda_K(s + n/2, r_T)}{\Lambda_K(s, 1)^e}
+\]
+is entire of order at most one, and every zero lies on $\Re s = 1/2$. Before division, when $e > 0$, the only poles are at $s = 0$ and $s = 1$, each of order $e$. The theorem also holds for any finite-image twist of $T$, with $e$ computed after twisting.
+\end{theorem}
+
+\begin{proof}
+We spell out our geometric Frobenius convention in the correspondence of \cite[Proposition~7, Theorem~9, and Corollary~10]{Johansson}, which compares arithmetic Frobenii. We take inverses on \emph{both} sides to get the geometric convention. With local reciprocity sending uniformizers to geometric Frobenius, we invert each idelic character from the arithmetic correspondence while we keep $T$ unchanged. On a primitive constituent over an inducing field, we replace its geometric character by the associated algebraic Hecke character, keep the finite-image factor, induce, and sum. Under our convention, $\overline{\Q}_\ell(1)$ corresponds to $\nu_K$, which takes the value $q_v^{-1}$ on geometric Frobenius.
+
+At every finite place $v \nmid \ell$, we see that this matches the local Weil--Deligne representations before normalization. For a character, the factor that converts the finite idelic part to its $\ell$-adic avatar is supported above $\ell$ \cite[Ch.~0, \S5, pp.~6--7]{Schappacher}. Thus the values agree via $\iota$ on all of $K_v^\times$, units included. For a finite-image factor, the comparison is immediate. By the double-coset formula, once we restrict an induction to a local Weil group, we get the sum of local inductions over the places above $v$ on both sides. Thus inertia has finite image there, and we take the local determinant on $I_v$-invariants. At $v \mid \ell$, we use $r_T$ directly.
+
+Since the geometric eigenvalues of $T$ have modulus $q_v^{n/2}$, every irreducible constituent of $r_T$ has idelic weight $w = -n$. Hence we have
+\begin{equation}\label{eq:weight-shift}
+w = -n, \qquad R_T := r_T \nu_K^{n/2}, \qquad
+\Lambda_K(s, R_T) = \Lambda_K(s + n/2, r_T),
+\end{equation}
+and $R_T$ is unitary up to equivalence (compare \cite[Lemma~14]{Johansson}). Its trivial summands correspond to copies of $\nu_K^{-n/2}$ in $r_T$. For odd $n$, $\nu_K^{-n/2}$ is not algebraic on $\C^\times$ at infinity, so $e = 0$, whereas for even $n$ we have $\dim R_T^{W_K} = \dim T(n/2)^{G_K} = e$. Once we apply Theorem~\ref{thm:main} to $r_T$, we also secure nonvanishing of our quotient at $s = 0$ and $s = 1$. Any finite-image twist splits over a further finite extension and preserves purity.
+\end{proof}
+
+\subsection{Products and diagonal hypersurfaces}
+
+We apply Theorem~\ref{thm:geometric} in each cohomological degree to arbitrary finite products of smooth projective varieties over $K$ from two families:
+\begin{itemize}
+\item abelian varieties over $K$ that are geometrically isogenous to products of CM abelian varieties;
+\item smooth diagonal hypersurfaces
+\[
+c_1 x_1^m + \cdots + c_r x_r^m = 0
+\quad \text{in } \mathbf{P}^{r-1},
+\qquad c_i \in K^\times,\quad m \ge 2,\quad r \ge 2.
+\]
+\end{itemize}
+We get the same conclusion for every pure tensor subquotient of their cohomology, with duals, Tate twists, and arbitrary finite-image twists. Smooth proper cohomology is geometric and pure in each degree by smooth proper base change, de Rham comparison \cite[Corollary~1.8]{ScholzeComp}, and the Weil conjectures. It therefore suffices that we split these representations into lines over a common finite Galois extension $K'/K$. Tensor operations preserve such a splitting, and averaging a $G_{K'}$-equivariant projection over $\Gal(K'/K)$ gives us semisimplicity over $K$.
+
+For a CM factor of dimension $g$, we pass to an extension where the CM action is defined. By Betti comparison, its degree-$2g$ commutative semisimple algebra acts faithfully on $H^1$, so its $2g$ orthogonal idempotents over $\overline{\Q}_\ell$ split $H^1$ into $2g$ lines. From exterior powers and the K\"unneth formula, we then cover all abelian factors.
+
+For a diagonal hypersurface with $r = 2$, the variety is a finite set of geometric points, so $G_K$ acts through a finite quotient. For $r \ge 3$, we set $n = r - 2$ and adjoin $\mu_m$. Instead of evaluating Jacobi sums directly (compare \cite{Weil49,Weil52}), we check the splitting through a character count for $D = \mu_m^r / \mu_m$ on primitive middle cohomology. We claim that this action has one line for every tuple
+\[
+b_i \in (\Z/m\Z) \setminus \{0\}, \qquad \sum_{i=1}^r b_i = 0,
+\]
+and no others. We compute over $\C$ by comparison. For $d \in D$, we choose a lift $(d_i) \in \mu_m^r$ and put $k_\lambda = \#\{i : d_i = \lambda\}$. The fixed locus of $d$ is the disjoint union of diagonal hypersurfaces on these coordinate blocks. From the tangent bundle sequence and Gauss--Bonnet, a block of size $k$ has Euler characteristic
+\[
+\chi(m, k) = k + \frac{(1 - m)^k - 1}{m},
+\]
+which for $k \ge 2$ is the coefficient of $z^{k-2}$ in $m(1 + z)^k / (1 + mz)$ and vanishes for $k \in \{0, 1\}$. By the finite-order Lefschetz formula, the alternating trace equals the Euler characteristic of the fixed locus, while weak Lefschetz and duality show that ambient classes contribute $r - 1$ in even degrees. Once we subtract $r - 1$ and multiply by $(-1)^n$, we obtain
+\begin{equation}\label{eq:diag-trace}
+\frac{(-1)^n}{m} \sum_{\lambda \in \mu_m} (1 - m)^{k_\lambda}
+  = \frac{1}{m} \sum_{\lambda \in \mu_m} \prod_{i=1}^r \sum_{b=1}^{m-1} (d_i/\lambda)^b.
+\end{equation}
+Once we expand the right-hand side of \eqref{eq:diag-trace}, we get the claimed count. Each line is stable over $K(\mu_m)$, and every Galois orbit sum is defined over $K$. Thus we prove the diagonal case of \cite[Theorem~6]{vL} for individual orbit sums too. In the unshifted variable $u = s + n/2$, the critical line for the primitive part is $\Re u = (n + 1)/2$.
+
+For the full cohomology in each degree and its primitive part, we also recover the local factor at a finite place above $\ell$ once we switch to a second auxiliary prime $\ell'$. Good-place Frobenius polynomials do not depend on the auxiliary prime by purity and the zeta function, and we remove the same ambient classes. By Chebotarev density and semisimplicity, we see that the $\ell'$-companion of $r_T$ agrees with the $\ell'$-adic cohomology. Hence the local comparison above applies at that place.
+
+\subsection{A septic example beyond imaginary quadratic lines}
+
+We finish this section with an explicit example that lies outside the imaginary quadratic scope of \cite{GoelE}. We consider the smooth projective completion of $x^7 + y^7 = 1$ over $\Q$, put $E = \Q(\zeta_7)$, and fix a primitive seventh root of unity $\xi \in \overline{\Q}_\ell$. We take the line in $H^1$ on which the two pullbacks that scale $x$ and $y$ separately by $\zeta_7$ both act with eigenvalue $\xi$. At an embedding $j : E \hookrightarrow \overline{\Q}_\ell$ with $j(\zeta_7) = \xi^a$, the three differentials
+\begin{equation}\label{eq:septic-diff}
+\omega_i := x^{i-1} y^{i-7}\,dx \qquad (i = 1, 2, 3),
+\qquad \ord_\infty(\omega_i) = 6 - 2i \ge 0,
+\end{equation}
+are regular and have eigenvalue pair $(\xi^{ai}, \xi^{ai})$, while their complex conjugates supply the three inverse characters in the antiholomorphic part under Betti comparison. By equivariant de Rham comparison \cite[Corollary~1.8]{ScholzeComp}, the de Rham filtration jump $h(a) \in \{0, 1\}$ on $H^1_{\mathrm{\acute{e}t}}$ obeys
+\begin{equation}\label{eq:septic-jump}
+h(a) = 1 \iff a^{-1} \in \{1, 2, 3\} \pmod{7}.
+\end{equation}
+
+Any character that is pulled back from an imaginary quadratic field has de Rham filtration jumps that are invariant under automorphisms that fix every quadratic subfield, so an asymmetric jump pattern on $E$ obstructs descent to imaginary quadratic lines. By \eqref{eq:septic-jump}, these jumps distinguish $a = 1$ ($h(1) = 1$) from $a = 2$ ($h(2) = 0$). Inside a common normal closure that contains $E$, any proposed finite base extension, and any finite set of imaginary quadratic fields, we lift $\sigma : \zeta_7 \mapsto \zeta_7^3$ to an automorphism whose square satisfies
+\begin{equation}\label{eq:septic-auto}
+\sigma^2(\zeta_7) = \zeta_7^{3^2} = \zeta_7^2
+\end{equation}
+and fixes every quadratic subfield pointwise. When we compose an embedding over $a = 1$ with $\sigma^2$, we preserve every filtration jump that is pulled back from those quadratic fields, and finite characters and Tate powers also have constant jumps. Even if we allow an arbitrary finite base change, we see that this septic line is not a product of finite characters, Tate powers, and integral powers of geometric lines from imaginary quadratic fields. From the odd-weight case ($n = 1$) of Theorem~\ref{thm:geometric}, we conclude that the full six-character orbit over $\Q$, even with an arbitrary finite-image twist, has an entire completed $L$-function of order at most one with all zeros on $\Re u = 1$ in the unshifted variable.
+
+\section{Discussion}\label{sec:discussion}
+
+With Theorem~\ref{thm:main}, we settle the Artin--Hecke cancellation problem and GRH for every pure algebraic Weil parameter $r$ over every number field $F$. Theorem~\ref{thm:geometric} carries that conclusion to all pure potentially abelian cohomology $T$. Three open questions remain beyond the CM-line model $H_K$ of Proposition~\ref{prop:model}.
+
+\begin{openquestion}[Nonalgebraic Hecke characters and Maass twists]\label{oq:nonalgebraic}
+Does Theorem~\ref{thm:main} hold for arbitrary unitary Hecke characters $\psi$ of $K$ that have continuous archimedean factors $|x_v|^{i\tau_v}$ (such as Maass Gr\"ossencharaktere over real quadratic fields), with arbitrary finite-image Artin twists?
+\end{openquestion}
+
+In our proof of Proposition~\ref{prop:model}, we use Schappacher's CM realization of algebraic infinity types on CM abelian varieties over $K$. Nonalgebraic unitary Hecke characters $\psi$ do not appear in $\ell$-adic Tate modules of abelian varieties. We would therefore need a non-algebraic source of prime-power correlations if we wanted a compact model $H_K$ that couples $\psi_v(\varpi_v)$ with a finite Frobenius label.
+
+\begin{openquestion}[Non-potentially-abelian Galois representations and motives]\label{oq:nonabelian}
+Do the signed bound \eqref{eq:signed-fejer} and the Abel--Laplace pole-exclusion argument of Section~\ref{sec:analytic} extend to irreducible pure geometric $\ell$-adic Galois representations (or motivic $L$-functions) that are not potentially abelian, such as symmetric powers of higher-genus curves or non-CM abelian varieties over general number fields?
+\end{openquestion}
+
+For a potentially abelian parameter $r = \Ind_{W_K}^{W_F}(\rho \otimes \chi)$, we split off the finite-image factor $\rho$ from $\chi$ and realized $\chi$ through ordered CM lines on $H_K$. Outside the potentially abelian class, we have neither Brauer induction into Hecke $L$-functions nor an abelian CM realization for $r$. We would need higher-rank automorphic or motivic inputs instead.
+
+\begin{openquestion}[Explicit constants and vertical-strip bounds]\label{oq:explicit}
+Can the cost bounds $c_T(f)$ in Theorem~\ref{thm:bands} and the constant $C_T$ in \eqref{eq:signed-fejer} be made explicit in terms of the analytic conductor of $T = \rho \otimes \psi$ and the degree $[K:\Q]$ so as to yield quantitative vertical-strip and zero-density bounds for $\Lambda_F(s, R)/\Lambda_F(s, 1)^e$ away from $s = 0$ and $s = 1$?
+\end{openquestion}
+
+Suppose we made $C_T$ in \eqref{eq:signed-fejer} explicit in the analytic conductor of $T$ and in $[K:\Q]$, with the logarithmic conductor scaling of standard prime-sum bounds. Then we would turn our qualitative pole exclusion in Section~\ref{sec:analytic} into quantitative zero-density and subconvexity bounds across families of Artin--Hecke twists.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\bibitem{Artin24} E.~Artin,
+\href{https://doi.org/10.1007/BF02954618}{\emph{\"Uber eine neue Art von $L$-Reihen}},
+Abh.\ Math.\ Sem.\ Univ.\ Hamburg \textbf{3} (1924), 89--108.
+\bibitem{Bhakta} S.~Bhakta,
+\href{https://arxiv.org/abs/1807.09921}{\emph{Virtual characters on $L$-functions}},
+arXiv:1807.09921 (2018).
+\bibitem{Bombieri00} E.~Bombieri,
+\href{https://www.claymath.org/millennium/riemann-hypothesis/}{\emph{Problems of the Millennium: The Riemann Hypothesis}},
+Clay Mathematics Institute (2000).
+\bibitem{Brauer47} R.~Brauer,
+\href{https://doi.org/10.2307/1969183}{\emph{On Artin's $L$-series with general group characters}},
+Ann.\ of Math.\ (2) \textbf{48} (1947), 502--514.
+\bibitem{ChenRM} W.~Chen,
+\href{https://hexagonmath.org/2612.04936v1}{\emph{The generalized Riemann hypothesis for weight two newforms, their symmetric powers and Rankin--Selberg convolutions}},
+Hexagon 2612.04936v1 (2026).
+\bibitem{GoelE} D.~Goel,
+\href{https://hexagonmath.org/2612.05101}{\emph{Grand Riemann hypothesis proven for elliptic curves over totally real and CM fields}},
+Hexagon 2612.05101, \href{https://doi.org/10.5281/zenodo.25453394}{Zenodo 25453394} and \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000161&version=1}{PALOMAR-2026-12-20-000161} (2026).
+\bibitem{GoelRM} D.~Goel,
+\href{https://hexagonmath.org/2612.05217}{\emph{Generalized Riemann hypothesis proven for abelian varieties with real multiplication over totally real and CM fields}},
+Hexagon 2612.05217 and \href{https://doi.org/10.5281/zenodo.25468064}{Zenodo 25468064} (2026).
+\bibitem{GoelK} D.~Goel,
+\href{https://hexagonmath.org/2612.05380}{\emph{Strong Tate conjecture proven for all products of high-Picard-rank K3 surfaces and their cousins}},
+Hexagon 2612.05380 and \href{https://doi.org/10.5281/zenodo.25464831}{Zenodo 25464831} (2026).
+\bibitem{Hecke20} E.~Hecke,
+\href{https://doi.org/10.1007/BF01202991}{\emph{Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen. Zweite Mitteilung}},
+Math.\ Z.\ \textbf{6} (1920), 11--51.
+\bibitem{IK04} H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+Amer.\ Math.\ Soc.\ Colloq.\ Publ.\ \textbf{53}, American Mathematical Society, Providence, RI, 2004.
+\bibitem{Johansson} C.~Johansson,
+\href{https://arxiv.org/abs/1307.6478v5}{\emph{On the Sato--Tate conjecture for non-generic abelian surfaces}},
+with an appendix by F.~Fit\'e, arXiv:1307.6478v5 (2015).
+\bibitem{vL} M.~R.~P.~von Liechtenstein,
+\href{https://doi.org/10.5281/zenodo.25467802}{\emph{A prime-power criterion for holomorphy and the critical line: algebraic Weil $L$-functions and the Fermat quintic}},
+Zenodo 25467802 (2026).
+\bibitem{ERH} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
+OpenAI preprint, December 11, 2026.
+\bibitem{Schappacher} N.~Schappacher,
+\href{https://irma.math.unistra.fr/~schappa/NSch/Publications_files/1988a_PeriodsHecke.pdf}{\emph{Periods of Hecke Characters}},
+Lecture Notes in Mathematics \textbf{1301}, Springer, 1988.
+\bibitem{ScholzeComp} P.~Scholze,
+\href{https://arxiv.org/abs/1205.3463v2}{\emph{$p$-adic Hodge theory for rigid-analytic varieties}},
+Forum Math.\ Pi \textbf{1} (2013), e1.
+\bibitem{Tate} J.~Tate,
+\href{https://www.math.ias.edu/~goresky/pdf/3-01Tate.pdf}{\emph{Number theoretic background}},
+in \emph{Automorphic Forms, Representations and $L$-Functions},
+Proc.\ Sympos.\ Pure Math.\ \textbf{33}, Part~2 (1979), 3--26.
+\bibitem{Weil49} A.~Weil,
+\href{https://doi.org/10.1090/S0002-9904-1949-09219-4}{\emph{Numbers of solutions of equations in finite fields}},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{55} (1949), 497--508.
+\bibitem{Weil52} A.~Weil,
+\href{https://doi.org/10.1090/S0002-9947-1952-0051263-0}{\emph{Jacobi sums as ``Gr\"ossencharaktere''}},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{73} (1952), 487--495.
+\end{thebibliography}
+
+\end{document}

@@ -8,14 +8,14 @@ This guide explains where the `36` formal statements live, which `26` general re
 
 - **Theorem statements:** `GrhAlgebraicWeil/Paper/Statements.lean` (matched signature-for-signature against `../comparator/Challenge.lean`).
 - **Core definitions:** `GrhAlgebraicWeil/Defs/Basic.lean` and `GrhAlgebraicWeil/Defs/Geometry.lean`.
-- **Typed external inputs:** `GrhAlgebraicWeil/Defs/Inputs.lean`.
+- **Explicit theorem-hypothesis structures (cited results, standard facts, and intermediate arguments of this paper):** `GrhAlgebraicWeil/Defs/Inputs.lean`.
 - **Claim map, axiom probe, and audit report:** `CLAIM_MAP.tsv`, `PrintAxioms.lean`, and `AUDIT.md`.
 
 No custom Lean axioms are declared anywhere in the repository; every theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 2. Unconditional General Results from Mathlib (26 Declarations)
 
-The following `26` declarations are proved unconditionally from Mathlib with no external hypothesis structures:
+The following `26` declarations are proved unconditionally from Mathlib with no domain-specific hypothesis structures:
 
 - **Section 2 algebra (`Proofs/Model.lean`):**
   - `cm_trace_form_self_adjoint_and_galois_average`: self-adjointness of `E = B⁺` for a trace form `tr(β x conj y)` and preservation under finite Galois averaging (alternation of the pairing belongs to the CM setting; self-adjointness of the averaged pairing is proved in Lean).
@@ -43,7 +43,7 @@ The following `26` declarations are proved unconditionally from Mathlib with no 
 
 ## 3. Conditional Main Deductions Given Explicit Typed Inputs (10 Declarations)
 
-Each of the `10` conditional main theorems is proved from explicit typed structures in `Defs/Inputs.lean` encoding the cited external inputs:
+Each of the `10` conditional main statements (conditional versions of the four main results and two geometric applications; the arithmetic and geometric realizations are not formalized in Lean) is proved from explicit typed structures in `Defs/Inputs.lean` encoding cited results, standard facts, and intermediate arguments of this paper (including constructing the common character model and CM marking, deriving the short-band cost and signed prime-sum estimates, identifying local factors and the initial Abel–Laplace transform identity, supplying the growth estimates, and establishing the geometric and cohomological identifications):
 
 1. **Proposition 2.1 (`proposition_2_1_model`, `proposition_2_1_from_cm_marking`):** takes an indexed family `CMMarkingData` (anti-invariant `β`, two-variable nondegeneracy), feeds the proved self-adjointness and centralizer equality into Goel (Zenodo 25468064, Prop. 2.1), and combines with Schappacher (LNM 1301) on retained places to construct continuous unitary characters `λ_α` on `H_K`.
 2. **Theorem 2.2 & Condition `C_*` (`theorem_2_2_bands`, `theorem_2_2_von_liechtenstein_Cstar`):** takes Goel (Zenodo 25468064, (2.3)) and Chen (Hexagon 2612.04936v1, (4.3)–(4.5), §4.2) on short pieces on `H` with ambient coordinate membership and ordinary Borel measurability (`OpensMeasurableSpace`), derives row-and-column `AffMonomial` pullback closure and exact support-generated subgroup equality `= Set.range π`, subdivides bands of width `d < log 2`, and establishes (2.1) and full Condition `C_*`.

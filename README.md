@@ -2,9 +2,10 @@
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
-**Preprint (v3, 13 pages):** [grh_algebraic_weil_parameters_v3.pdf](paper/grh_algebraic_weil_parameters_v3.pdf) · [grh_algebraic_weil_parameters_v3.tex](paper/grh_algebraic_weil_parameters_v3.tex)
-**Zenodo DOI (latest):** https://doi.org/10.5281/zenodo.25473551 (v3: https://doi.org/10.5281/zenodo.25491849 ; v2: https://doi.org/10.5281/zenodo.25479827 ; v1: https://doi.org/10.5281/zenodo.25473552 )
+**Preprint (v4, 13 pages):** [grh_algebraic_weil_parameters_v4.pdf](paper/grh_algebraic_weil_parameters_v4.pdf) · [grh_algebraic_weil_parameters_v4.tex](paper/grh_algebraic_weil_parameters_v4.tex)
+**Zenodo DOI (latest):** https://doi.org/10.5281/zenodo.25473551 (v4: https://doi.org/10.5281/zenodo.25522326 ; v3: https://doi.org/10.5281/zenodo.25491849 ; v2: https://doi.org/10.5281/zenodo.25479827 ; v1: https://doi.org/10.5281/zenodo.25473552 )
 **Hexagon preprint:** https://hexagonmath.org/2612.05362
+**MathPreprints master record:** https://mathpreprints.org/RETWC.AVXEY
 **Timestamp proofs:** [`timestamps/`](https://github.com/david44hello/paper_grh-algebraic-weil-parameters/tree/main/timestamps)
 
 ## Abstract
@@ -13,7 +14,7 @@ Brauer induction continues unitarized Artin–Hecke $`L`$-functions $`\Lambda_F(
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_grh-algebraic-weil-parameters/tree/v2/lean (checked with `lake comparator` using `nanoda` 0.4.32). 26 of 36 checked statements are proved unconditionally (25 supporting results across Sections 2–4 on CM polarization, centralizer dimension, CM infinity-type span, cycle returns, monomial projection, Haar pushforward, support-generated image, band subdivision, local Euler and Gamma units, genuine representation traces and invariants, Abel–Laplace pole exclusion, Jensen–Poisson order, finite-quotient averaging, potentially abelian closure, diagonal hypersurface Euler characteristic and primitive trace counts, CM $`H^1`$ splitting, and Fermat septic jumps, non-decomposability, and critical-line shift, plus one model-consistency witness), and 10 (Theorem 1.1 and its original-product zeros, Proposition 2.1 and its dependent CM marking application, Theorem 2.2 and Condition $`C_*`$, Section 3.4 irreducible constituent entireness and GRH, Theorem 4.1, Section 4.1 CM and diagonal hypersurface products, and Section 4.2 Fermat septic orbit) are proved from explicit arithmetic, analytic, and geometric hypotheses (marked real multiplication construction, ordered CM realization, short-profile and signed estimates, primitive local-factor and functional-equation data, Abel–Laplace transform prerequisites, Brauer and growth bounds, Dedekind zeta ERH, and geometric correspondence, comparison, and plane-curve basis data) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms).
+Lean 4 source: https://github.com/david44hello/paper_grh-algebraic-weil-parameters/tree/v4/lean (checked with `lake comparator` using `nanoda` 0.4.32). 26 of 36 checked statements are proved unconditionally (25 supporting results across Sections 2–4 and one model-consistency witness), and 10 are conditional versions of the four main results and two geometric applications (Theorem 1.1 and its original-product zeros, Proposition 2.1 and its dependent CM marking application, Theorem 2.2 and Condition C_*, Section 3.4 irreducible constituent entireness and GRH, Theorem 4.1, Section 4.1 CM and diagonal hypersurface products, and Section 4.2 Fermat septic orbit), proved from cited results, standard facts, and parts of this paper's own arguments (including constructing the common character model and CM marking, deriving the short-band cost and signed prime-sum estimates, identifying local factors and the initial Abel–Laplace transform identity, supplying the growth estimates, and establishing the geometric and cohomological identifications) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The arithmetic and geometric realizations of the main results are not formalized in Lean.
 
 See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem cross-references.
 
